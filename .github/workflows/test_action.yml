@@ -20,6 +20,14 @@ jobs:
         sofa_branch: [master]
 
     steps:
+      - uses: actions/checkout@v4
+      
+      - name: Initialize MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        if: matrix.os == 'windows-2025'
+        with:
+          arch: x64
+          
       - name: Download SOFA and plugins binaries
         id: sofa
         uses: ./
