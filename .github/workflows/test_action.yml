@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Download SOFA and plugins binaries
         id: sofa
-        uses: SofaComplianceRobotics/emiolabs-sofa-download@main
+        uses: ./
         with:
           sofa_root: ${{ env.SOFA_ROOT }}
 
