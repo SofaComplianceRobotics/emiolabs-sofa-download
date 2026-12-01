@@ -51,3 +51,38 @@ runs:
           echo "PYTHON_BIN_DIR=$PYTHON_BIN_DIR" | tee -a "$GITHUB_ENV"
           echo "python_bin_dir=$PYTHON_BIN_DIR" >> "$GITHUB_OUTPUT"
           echo "python_bin_dir=$PYTHON_BIN_DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Verify python_bin_dir
+        shell: bash
+        env:
+          PYTHON_BIN_DIR: ${{ steps.sofa.outputs.python_bin_dir }}
+          SOFA_ROOT: ${{ env.SOFA_ROOT }}
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            expected_python_bin_dir="$SOFA_ROOT/bin/python"
+          else
+            expected_python_bin_dir="$SOFA_ROOT/bin/python/bin"
+          fi
+      
+          echo "SOFA_ROOT: $SOFA_ROOT"
+          echo "Expected Python binary directory: $expected_python_bin_dir"
+          echo "Actual Python binary directory: $PYTHON_BIN_DIR"
+      
+          if [[ -z "$PYTHON_BIN_DIR" ]]; then
+            echo "::error::python_bin_dir output is empty!"
+            exit 1
+          fi
+      
+          if [[ "$PYTHON_BIN_DIR" != "$expected_python_bin_dir" ]]; then
+            echo "::error::python_bin_dir mismatch!"
+            echo "Expected: $expected_python_bin_dir"
+            echo "Actual:   $PYTHON_BIN_DIR"
+            exit 1
+          fi
+      
+          if [[ ! -d "$PYTHON_BIN_DIR" ]]; then
+            echo "::error::Python binary directory does not exist: $PYTHON_BIN_DIR"
+            exit 1
+          fi
+      
+          echo "Python binary directory successfully verified!"
