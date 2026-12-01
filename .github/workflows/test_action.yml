@@ -3,6 +3,8 @@ name: Test emiolabs-sofa-download
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
   pull_request:
     types: [opened, synchronize, reopened, edited]
 
