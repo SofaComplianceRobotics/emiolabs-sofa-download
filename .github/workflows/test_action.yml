@@ -34,7 +34,7 @@ jobs:
         with:
           sofa_root: ${{ env.SOFA_ROOT }}
 
-      - name: Print sofa-setup-action outputs
+      - name: Print action outputs
         shell: bash
         run: |
           echo 'steps.sofa.outputs = ${{ toJSON(steps.sofa.outputs) }}'
