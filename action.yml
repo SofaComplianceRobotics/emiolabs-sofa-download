@@ -49,3 +49,4 @@ runs:
           fi
 
           echo "python_bin_dir=$PYTHON_BIN_DIR" >> "$GITHUB_OUTPUT"
+          echo "python_bin_dir=$python_bin_dir"
