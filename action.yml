@@ -16,7 +16,7 @@ inputs:
 outputs:
   python_bin_dir:
     description: "Directory where there is the bundled Python binary"
-    value: ${{ steps.download-sofa.outputs.python_bin_dir }}
+    value: ${{ steps.sofa-download.outputs.python_bin_dir }}
 
 # Action code
 runs:
