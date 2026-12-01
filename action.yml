@@ -55,7 +55,7 @@ runs:
       - name: Verify python_bin_dir
         shell: bash
         env:
-          PYTHON_BIN_DIR: ${{ steps.sofa.outputs.python_bin_dir }}
+          PYTHON_BIN_DIR: ${{ steps.sofa-download.outputs.python_bin_dir }}
           SOFA_ROOT: ${{ env.SOFA_ROOT }}
         run: |
           if [[ "$RUNNER_OS" == "Windows" ]]; then
