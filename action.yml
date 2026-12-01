@@ -43,10 +43,11 @@ runs:
           $SUDO mv "${{ runner.temp }}"/sofa_tmp/binaries/SOFA-*/* "$SOFA_ROOT"
 
           if [[ "$RUNNER_OS" == "Windows" ]]; then
-              echo "PYTHON_BIN_DIR=$SOFA_ROOT/bin/python" | tee -a $GITHUB_ENV
+              PYTHON_BIN_DIR="$SOFA_ROOT/bin/python"
           else
-              echo "PYTHON_BIN_DIR=$SOFA_ROOT/bin/python/bin" | tee -a $GITHUB_ENV
+              PYTHON_BIN_DIR="$SOFA_ROOT/bin/python/bin"
           fi
-
+          
+          echo "PYTHON_BIN_DIR=$PYTHON_BIN_DIR" | tee -a "$GITHUB_ENV"
           echo "python_bin_dir=$PYTHON_BIN_DIR" >> "$GITHUB_OUTPUT"
-          echo "python_bin_dir=$python_bin_dir"
+          echo "python_bin_dir=$PYTHON_BIN_DIR" >> "$GITHUB_OUTPUT"
